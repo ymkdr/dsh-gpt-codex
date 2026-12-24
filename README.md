@@ -33,6 +33,14 @@ DeepSeek Harness（DSH）插件：让原有 `s-api` 中转里的 **gpt-6.3-astra
 
 `contextWindow` / `maxTokens` 是 1,050,000 / 128,000：上下文与单次输出上限不是同一回事；输出限制来自模型公开规格。`supportsMidConvoSystemMessages` 是配置层已经支持的字段，另外三个较深的兼容位由本插件在运行时补。
 
+## 通过个人插件索引安装和更新（推荐）
+
+1. 在 DSH 的 **Plugins** 中启用 **Custom plugin indexes**。
+2. 打开 **Discover → Add index source**，填入 `https://ymkdr.github.io/dsh-plugin-index/index.json`。
+3. 在 Discover 中安装本插件。以后发布新版本时，Discover 会出现 **Update available / Update**；点击并确认即可。DSH 不会在后台静默升级。
+
+之前直接按 GitHub 地址安装的副本不会被识别为可更新，请先在 **Plugins → Installed** 里 Remove，再从 Discover 安装一次。下面的 GitHub 直接安装方式仍然可用，但以后仍要手动卸载重装。
+
 ## 安装
 
 在 DSH 的「插件 → 添加插件」中填 GitHub 地址，或：
