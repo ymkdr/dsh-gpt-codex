@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GPT 按模型提示词适配",
+    "description": "按当前模型自动注入或撤回 Codex 风格执行契约。只改提示词，不新增 provider，不改 s-api 模型配置。"
+  }
+}

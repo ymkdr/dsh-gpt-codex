@@ -1,0 +1,4 @@
+- insert:
+    - id: gpt-codex-runtime
+      name: '@local/dsh-gpt-codex'
+      config: {}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model-driven GPT prompt adaptation",
+    "description": "Adds a Codex-style execution contract only when the selected model is GPT, and withdraws it for DeepSeek or Grok. Prompt-only; no provider or existing model changes."
+  }
+}
