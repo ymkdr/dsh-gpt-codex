@@ -7,7 +7,9 @@ DeepSeek Harness（DSH）插件：让原有 `s-api` 中转里的 **gpt-6.3-astra
 ## 它做什么
 
 1. **按当前模型自动注入提示词**：读取每一步的 `AssembleContext.modelSelection`。选中 `s-api` 下的 `gpt-*`（或 `openai` / `openai-codex`）时附加 Codex 风格执行契约；选中 `deepseek-account` 或 `s-grok` 时撤回。
-2. **运行时补全 6.3 的协议兼容位**：对 `s-api/gpt-6.3-astra` 已经构建好的 pi-ai model 对象补充 DSH 配置 schema 没暴露的字段：`supportsAdditionalTools`、`supportsToolSearch`、`supportsMidConvoEffort`。
+2. **运行时补全 6.3 的协议兼容位**：对 `s-api/gpt-6.3-astra` 已经构建好的 pi-ai model 对象补充字段：`supportsMidConvoSystemMessages`、`supportsAdditionalTools`、`supportsToolSearch`、`supportsMidConvoEffort`。
+
+> 不要把 `compat.supportsMidConvoSystemMessages` 写进 `openai-responses` 模型的配置文件：DSH 0.3.0-rc.5 的协议兼容校验会认为该字段只属于 `anthropic-messages`，导致报错 `llm-pi-ai: ... sets compat "supportsMidConvoSystemMessages", but its api is "openai-responses", which does not take it`，并使 `gpt-6.3-astra` 从模型列表消失。本插件在运行时补它，不走配置校验。
 3. 每次匹配的 `llm/stream` 调用前以及配置重载后都会重新补上；只写内存，不写回你的 `cordis.patch.yml`，不新增 provider，也不改其它模型。
 
 ## 前置配置
@@ -21,8 +23,6 @@ DeepSeek Harness（DSH）插件：让原有 `s-api` 中转里的 **gpt-6.3-astra
   name: gpt-6.3-astra
   contextWindow: 1050000
   maxTokens: 128000
-  compat:
-    supportsMidConvoSystemMessages: true
   reasoningEfforts:
     low: low
     medium: medium
@@ -31,7 +31,7 @@ DeepSeek Harness（DSH）插件：让原有 `s-api` 中转里的 **gpt-6.3-astra
   input: [text, image]
 ```
 
-`contextWindow` / `maxTokens` 是 1,050,000 / 128,000：上下文与单次输出上限不是同一回事；输出限制来自模型公开规格。`supportsMidConvoSystemMessages` 是配置层已经支持的字段，另外三个较深的兼容位由本插件在运行时补。
+`contextWindow` / `maxTokens` 是 1,050,000 / 128,000：上下文与单次输出上限不是同一回事；输出限制来自模型公开规格。若之前按旧版 README 把 `compat.supportsMidConvoSystemMessages: true` 写进了模型，请删掉；否则 DSH 会在重新加载时拒绝该模型。四个深兼容位全部由插件在运行时补。
 
 ## 通过个人插件索引安装和更新（推荐）
 

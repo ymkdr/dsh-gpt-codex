@@ -19,6 +19,7 @@ const COUPLED_MODEL = 'gpt-6.3-astra';
 // does not expose them through its config schema. They are added in memory to
 // the already constructed model for the selected s-api/gpt-6.3-astra only.
 const EXTRA_COMPAT = Object.freeze({
+  supportsMidConvoSystemMessages: true,
   supportsAdditionalTools: true,
   supportsToolSearch: true,
   supportsMidConvoEffort: true,
