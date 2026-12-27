@@ -2,7 +2,7 @@
 
 DeepSeek Harness（DSH）插件：让原有 `s-api` 中转里的 **gpt-6.3-astra** 自动获得更接近 Codex 的行为；同一会话里切换到 DeepSeek / Grok 时自动恢复它们的原适配。无需新建会话、无需切换 Agent 预设。
 
-> 目前针对 DSH `0.3.0-rc.5` 验证，实测于 `s-api/gpt-6.3-astra`。它不是 OpenAI 官方 Codex，而是 DSH 侧的提示词 + 协议兼容层。
+> `0.2.0` 已在 DSH `0.4.0-rc.1` 上验证激活和运行时兼容位写入，同时保留 `0.3.0-rc.5` 的兼容范围。实测目标为 `s-api/gpt-6.3-astra`。它不是 OpenAI 官方 Codex，而是 DSH 侧的提示词 + 协议兼容层。
 
 ## 它做什么
 
@@ -63,7 +63,7 @@ dsh plugin --profile desktop add github:ymkdr/dsh-gpt-codex
 - 硬编码目标为 `s-api / gpt-6.3-astra`；其它 `gpt-*` 仅拿到提示词契约，没有深度兼容补丁。
 - 未启用 `supportsOpenAIGrammarTools`（含全部字段的直连探针曾超时，保守跳过）。
 - 不修改 profile 配置；若修改失败会写日志并继续原请求路径。
-- 当前仅在 DSH 0.3.0-rc.5 + `s-api/gpt-6.3-astra` 实测；不同中转站对额外字段的支持可能不同。
+- 当前在 DSH 0.4.0-rc.1 上验证了插件激活与运行时兼容位写入，此前也用于 0.3.0-rc.5；实际模型响应效果仍取决于中转站对额外字段的支持。
 
 ## License
 

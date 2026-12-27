@@ -15,8 +15,8 @@ const GPT_MODELS = /^gpt-/i;
 const GPT_PROVIDERS = new Set(['s-api-codex', 'openai', 'openai-codex']);
 const COUPLED_PROVIDER = 's-api';
 const COUPLED_MODEL = 'gpt-6.3-astra';
-// pi-ai accepts these fields on its Model object, but dsh-llm-pi-ai 0.3.0-rc.5
-// does not expose them through its config schema. They are added in memory to
+// pi-ai accepts these fields on its Model object, but dsh-llm-pi-ai does not
+// expose all of them through its config schema. They are added in memory to
 // the already constructed model for the selected s-api/gpt-6.3-astra only.
 const EXTRA_COMPAT = Object.freeze({
   supportsMidConvoSystemMessages: true,

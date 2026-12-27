@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-gpt-codex",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Adds a Codex-style execution contract when the current model is GPT; leaves the existing s-api provider and model list untouched.",
   "type": "module",
@@ -18,7 +18,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {
